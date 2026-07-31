@@ -4,55 +4,70 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#060612" />
-  <title>NEON//PULSE — AI 音乐实验室</title>
-  <meta name="description" content="一座可交互的生成式音乐可视化实验室。" />
+  <title>NEON//PULSE — 生成式音乐实验室</title>
+  <meta name="description" content="一座可交互的生成式音乐与实时视觉实验室。" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
-  <header>
-    <a class="brand" href="#"><span class="brand-dot"></span>NEON//PULSE</a>
-    <div class="status"><i></i> GENERATIVE ENGINE ONLINE</div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="NEON PULSE 首页"><span class="brand-mark"><i></i></span>NEON//PULSE</a>
+    <div class="system-status"><span class="status"><i></i> ENGINE ONLINE</span><span class="coordinates" id="coordinates">X 067 / Y 042</span></div>
   </header>
-  <main>
+
+  <main id="top">
     <section class="hero">
-      <div class="eyebrow"><span>EXP. 0042</span><b>AI AUDIO / REALTIME VISUALS</b></div>
-      <h1>让声音<br><em>变成光。</em></h1>
-      <p>一座浏览器里的生成式音乐实验室。移动指针扰动声场，切换情绪，观察每一次节拍如何重塑空间。</p>
+      <div class="eyebrow"><span>EXP. 0042</span><b>GENERATIVE AUDIO / SPATIAL LIGHT</b></div>
+      <h1><span>让声音</span><br><em>变成光。</em></h1>
+      <p>一座浏览器里的生成式音乐实验室。移动指针扰动声场，切换情绪，让节拍、色彩与空间产生共振。</p>
       <div class="actions">
-        <button id="play" class="primary"><span class="play-icon">▶</span><span class="play-label">启动声场</span></button>
-        <button id="randomize" class="secondary">重构序列 ↗</button>
+        <button id="play" class="primary" type="button"><span class="play-icon">▶</span><span class="play-label">启动声场</span></button>
+        <button id="randomize" class="secondary" type="button">重构序列 <span>↗</span></button>
+      </div>
+      <div class="signal-strip" aria-label="当前信号参数">
+        <span><i>01</i> FIELD / ACTIVE</span><span><i>02</i> DEPTH / 3 LAYERS</span><span><i>03</i> INPUT / POINTER</span>
       </div>
     </section>
 
-    <aside class="console">
-      <div class="console-head"><span>LIVE SIGNAL</span><span id="clock">00:00:00</span></div>
+    <aside class="console" aria-label="实时声场控制台">
+      <div class="console-glow" aria-hidden="true"></div>
+      <div class="console-head"><span><i></i> LIVE SIGNAL</span><time id="clock">00:00:00</time></div>
       <div class="orb-wrap">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <button id="orb" class="orb" aria-label="切换播放"><span>120</span><small>BPM</small></button>
+        <div class="orbit orbit-a"><i></i><b></b></div>
+        <div class="orbit orbit-b"><i></i></div>
+        <div class="orbit orbit-c"></div>
+        <button id="orb" class="orb" type="button" aria-label="切换声场播放" aria-pressed="false">
+          <span>120</span><small>BPM</small><i>TOUCH / PLAY</i>
+        </button>
       </div>
+      <div class="waveform" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="meter" aria-label="实时音量">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="stats">
-        <div><small>MODEL</small><strong>CHROMA-7</strong></div>
+        <div><small>ENGINE</small><strong>CHROMA-7</strong></div>
         <div><small>LATENCY</small><strong><span id="latency">12</span> MS</strong></div>
         <div><small>KEY</small><strong id="key">F MINOR</strong></div>
       </div>
     </aside>
 
-    <section class="moods">
-      <span>SELECT MOOD</span>
+    <section class="moods" aria-labelledby="mood-title">
+      <span id="mood-title">SELECT MOOD</span>
       <div class="mood-list">
-        <button class="mood active" data-color="#a5ff3f" data-bpm="120">01 / CYBER BLOOM</button>
-        <button class="mood" data-color="#ff3fd1" data-bpm="138">02 / NIGHT DRIVE</button>
-        <button class="mood" data-color="#56d8ff" data-bpm="92">03 / GLACIAL ECHO</button>
-        <button class="mood" data-color="#ff6b45" data-bpm="156">04 / SOLAR FLARE</button>
+        <button class="mood active" type="button" data-color="#a5ff3f" data-bpm="120" data-key="F MINOR"><i>01</i> CYBER BLOOM</button>
+        <button class="mood" type="button" data-color="#ff3fd1" data-bpm="138" data-key="C DORIAN"><i>02</i> NIGHT DRIVE</button>
+        <button class="mood" type="button" data-color="#56d8ff" data-bpm="92" data-key="A PHRYGIAN"><i>03</i> GLACIAL ECHO</button>
+        <button class="mood" type="button" data-color="#ff6b45" data-bpm="156" data-key="E MAJOR"><i>04</i> SOLAR FLARE</button>
       </div>
     </section>
   </main>
-  <footer><span>MOVE TO DISTORT THE FIELD</span><span>© 2026 / MADE WITH FREQUENCIES</span></footer>
+
+  <footer><span><i></i> MOVE TO DISTORT THE FIELD</span><span>© 2026 / MADE WITH FREQUENCIES</span></footer>
+  <div class="cursor" aria-hidden="true"></div>
   <script src="app.js"></script>
 </body>
 </html>
